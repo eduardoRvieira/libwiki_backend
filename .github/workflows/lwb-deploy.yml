@@ -1,5 +1,5 @@
 # Repositório: eduardoRvieira/lwb-app
-# Caminho no repo: .github/workflows/deploy.yml
+# Caminho no repo: .github/workflows/lwb-deploy.yml
 #
 # Build do JAR (Java 21 / Maven) -> sobe no S3 -> atualiza a Lambda,
 # publica uma versão nova e aponta o alias "live" para ela.
@@ -71,7 +71,7 @@ jobs:
           fi
           ls -lh "$JAR_PATH"
 
-            - name: Credenciais AWS (OIDC)
+      - name: Credenciais AWS (OIDC)
         uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: ${{ env.LWI_CI_ROLE_ARN }}
