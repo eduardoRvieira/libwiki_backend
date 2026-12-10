@@ -71,14 +71,7 @@ jobs:
           fi
           ls -lh "$JAR_PATH"
 
-      - name: "Debug OIDC (temporário: mostra o sub enviado à AWS)"
-        run: |
-          curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" \
-            | jq -r .value | cut -d. -f2 \
-            | python3 -c "import sys,base64,json; p=sys.stdin.read().strip(); p+='='*(-len(p)%4); c=json.loads(base64.urlsafe_b64decode(p)); print(json.dumps({k:c.get(k) for k in ['sub','aud','repository','ref','job_workflow_ref']}, indent=2))"
-
-      - name: Credenciais AWS (OIDC)
+            - name: Credenciais AWS (OIDC)
         uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: ${{ env.LWI_CI_ROLE_ARN }}
