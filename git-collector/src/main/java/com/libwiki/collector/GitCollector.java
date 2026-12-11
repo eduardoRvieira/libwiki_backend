@@ -17,7 +17,7 @@ import java.util.List;
 
 public class GitCollector {
 
-    public List<GitCommitData> collect(String repositoryPath) throws Exception {
+    public List<GitCommitData> collect(String repositoryPath, String repositoryName) throws Exception {
 
         File directory = new File(repositoryPath);
 
@@ -84,7 +84,7 @@ public class GitCollector {
 
                     GitCommitData commitData = new GitCommitData(
                             commit.getName(),
-                            directory.getName(),
+                            repositoryName,
                             commit.getAuthorIdent().getName(),
                             commit.getAuthorIdent().getWhen().toInstant(),
                             commit.getFullMessage(),
